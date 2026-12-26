@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.gradio/
+flagged/
+.env
+*.env
+*.wav
+*.mp3
+*.mp4
