@@ -2,9 +2,9 @@
 
 Basé sur faster-whisper (MIT, SYSTRAN) et les modèles Whisper (MIT, OpenAI).
 Tout se passe sur la machine : les fichiers ne sont envoyés à aucun service.
+Outil gratuit, non revendable.
 
 Variables d'environnement :
-  AWIIDEV_EDITION   "complete" = sans la limite de la démo (10 minutes par fichier)
   AWIIDEV_THREADS   nombre de cœurs du processeur à utiliser (défaut : tous)
 """
 from __future__ import annotations
@@ -30,8 +30,7 @@ from faster_whisper import WhisperModel  # noqa: E402
 
 import awiidev_kit as kit  # noqa: E402
 
-FULL = os.environ.get("AWIIDEV_EDITION", "").lower() == "complete"
-DEMO_MINUTES = 10
+SOURCE_URL = "https://github.com/AwiiDev/awiidev-transcription"
 THREADS = int(os.environ.get("AWIIDEV_THREADS") or os.cpu_count() or 4)
 
 MODELS = {"Rapide": "base", "Précise": "small"}
@@ -151,8 +150,6 @@ def run(path, quality, lang, task):
         p, duration = peaks(path)
     except Exception:
         raise gr.Error("Ce fichier ne contient pas de son lisible.")
-    if not FULL and duration > DEMO_MINUTES * 60:
-        raise gr.Error(f"La démo accepte {DEMO_MINUTES} minutes par fichier. Ce fichier dure {short(duration)}.")
 
     t0 = time.time()
     yield view(p, duration, [], None, 0, 0, False), None, "", gr.update()
@@ -191,16 +188,14 @@ with gr.Blocks(title="Transcription — AwiiDev") as demo:
     gr.HTML(
         elem_classes="aw-html",
         value=kit.hero(
-            "Audio et vidéo",
+            "Outil gratuit",
             "Vos audios et vidéos, en texte.",
             "Réunions, cours, interviews, messages vocaux : le texte arrive phrase par phrase, avec l'heure de chaque passage, "
             "et les sous-titres prêts pour vos vidéos. En français, en arabe ou en anglais, sans rien envoyer sur internet.",
             "حوّل اجتماعاتك ودروسك ورسائلك الصوتية إلى نص وترجمة مصاحبة، بالفرنسية أو العربية أو الإنجليزية.",
-            pill="full" if FULL else "pro",
+            pill="free",
         ),
     )
-    if not FULL:
-        gr.HTML(kit.pro_notice(f"Cette démo accepte des fichiers de {DEMO_MINUTES} minutes au plus."), elem_classes="aw-html")
 
     with gr.Row(equal_height=False):
         with gr.Column(scale=2, min_width=300, elem_classes="aw-deck"):
@@ -216,6 +211,7 @@ with gr.Blocks(title="Transcription — AwiiDev") as demo:
             with gr.Accordion(i18n("text"), open=False):
                 text = gr.Textbox(show_label=False, lines=8, buttons=["copy"])
 
+    gr.HTML(kit.free_notice(SOURCE_URL), elem_classes="aw-html")
     gr.HTML(
         elem_classes="aw-html",
         value=kit.footer(

@@ -74,6 +74,16 @@ SKINS = {
         primary="#211B16", primary_hover="#000000", primary_text="#FAF6EF",
         radius="10px", button_radius="8px",
     ),
+    # Atelier : bureau couleur pierre, feuilles blanches, surligneur cobalt (numérisation).
+    "atelier": dict(
+        fonts="family=Instrument+Sans:wdth,wght@75..100,400..700&family=Noto+Kufi+Arabic:wght@400..700",
+        font="Instrument Sans", font_ar="Noto Kufi Arabic",
+        bg="#DEDAD1", surface="#FFFFFF", surface2="#F1EFEA", line="#CBC6BA",
+        text="#1B1A17", muted="#5F5B53", input="#FFFFFF",
+        accent="#2846C8", accent_ink="#FFFFFF", accent_soft="#E2E7FA",
+        primary="#2846C8", primary_hover="#1D37A6", primary_text="#FFFFFF",
+        radius="6px", button_radius="6px",
+    ),
 }
 
 
@@ -338,6 +348,50 @@ table { font-variant-numeric: tabular-nums; }
 .aw-empty p { font-size: 16px; line-height: 1.6; margin: 0 0 6px; }
 @media (max-width: 720px) { .aw-chat { height: 420px !important; } .aw-empty h3 { font-size: 23px; } }
 """,
+    "atelier": """
+.aw-head { border-bottom: 1px solid var(--aw-line); }
+.aw-hero { padding: 46px 0 32px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 0 56px; align-items: center; }
+.aw-hero > * { grid-column: 1; }
+.aw-hero::after { content: ""; grid-column: 2; grid-row: 1 / span 5; height: 230px; align-self: center;
+  background: var(--aw-sheet) center / contain no-repeat; }
+.aw-kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 650; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--aw-accent) !important; margin: 0 0 14px !important; }
+.aw-kicker i { width: 22px; height: 10px; background: var(--aw-accent); opacity: .85; display: inline-block; }
+.aw-hero h1 { font-size: clamp(38px, 5vw, 66px); line-height: 1; letter-spacing: -0.035em; font-weight: 650; font-stretch: 88%; max-width: 14ch; }
+.aw-hero p { font-size: 18px; line-height: 1.55; max-width: 54ch; color: var(--aw-muted); margin-top: 16px !important; }
+.aw-hero .aw-ar { margin-top: 6px !important; font-size: 16px; line-height: 1.8; }
+.aw-pill { border-radius: 4px; color: var(--aw-accent); border-color: var(--aw-accent); background: var(--aw-surface); }
+.aw-notice { border-radius: 6px; border: 1px solid var(--aw-line); border-inline-start: 3px solid var(--aw-accent); }
+.aw-tray { background: var(--aw-surface2) !important; border: 1px solid var(--aw-line) !important; border-radius: 10px !important;
+  padding: 16px !important; gap: 12px !important; position: sticky; top: 16px; align-self: flex-start; }
+@media (max-width: 720px) { .aw-tray { position: static; } }
+.aw-tray .aw-tray-t { font-size: 13px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--aw-muted); }
+.aw-board { display: grid; gap: 14px; }
+.aw-sheet { position: relative; background: #fff; box-shadow: 0 1px 0 rgba(27,26,23,.08), 0 18px 40px -22px rgba(27,26,23,.45);
+  line-height: 0; }
+.aw-sheet img { width: 100%; height: auto; display: block; }
+.aw-sheet svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.aw-sheet .ok { fill: rgba(40,70,200,.16); stroke: none; }
+.aw-sheet .low { fill: rgba(222,140,20,.28); stroke: #C77700; stroke-width: 2; }
+.aw-meter { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 14px; color: var(--aw-muted); padding: 2px 2px 0; }
+.aw-meter b { color: var(--aw-text); font-weight: 650; }
+.aw-meter .aw-live { color: var(--aw-accent); font-weight: 650; }
+.aw-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--aw-muted); }
+.aw-legend span { white-space: nowrap; }
+.aw-legend i { display: inline-block; width: 18px; height: 10px; margin-inline-end: 6px; vertical-align: -1px; }
+.aw-legend .ok { background: rgba(40,70,200,.30); } .aw-legend .low { background: rgba(222,140,20,.45); border: 1px solid #C77700; }
+.aw-check { background: var(--aw-surface); border: 1px solid var(--aw-line); border-inline-start: 3px solid #C77700; border-radius: 6px; padding: 12px 16px; }
+.aw-check b { display: block; font-size: 14px; margin-bottom: 6px; }
+.aw-check p { margin: 4px 0; font-size: 15px; unicode-bidi: plaintext; text-align: start; }
+.aw-check p span { color: var(--aw-muted); font-size: 13px; margin-inline-end: 8px; }
+.aw-out [data-testid="block-info"] { display: block; padding-right: 56px; }
+.aw-out textarea { font-size: 17px !important; line-height: 1.75 !important; unicode-bidi: plaintext; text-align: start; }
+.aw-empty3 { border: 1.5px dashed var(--aw-line); border-radius: 10px; padding: 56px 20px; text-align: center; color: var(--aw-muted);
+  background: rgba(255,255,255,.35); }
+.aw-empty3 b { display: block; color: var(--aw-text); font-size: 21px; margin-bottom: 6px; font-weight: 650; }
+@media (max-width: 720px) { .aw-hero { grid-template-columns: 1fr; } .aw-hero::after { display: none; }
+  .aw-legend span:last-child { display: none; } .aw-meter { gap: 4px 16px; } }
+""",
 }
 
 
@@ -353,6 +407,8 @@ def css(skin: str) -> str:
     )
     if skin == "onde":
         root += ":root, .dark { --aw-wave: url(\"data:image/svg+xml;utf8," + _wave_svg(s["text"], s["accent"]).replace("#", "%23") + "\"); }\n"
+    if skin == "atelier":
+        root += ":root, .dark { --aw-sheet: url(\"data:image/svg+xml;utf8," + _sheet_svg(s["accent"]).replace("#", "%23") + "\"); }\n"
     scheme = "dark" if skin == "studio" else "light"
     return root + BASE_CSS.replace("VAR_SCHEME", scheme) + SKIN_CSS[skin]
 
@@ -367,6 +423,21 @@ def _wave_svg(ink: str, accent: str, bars: int = 64) -> str:
         color = accent if i < bars * 0.46 else ink
         out.append(f"<rect x='{x}' y='{(100 - h) / 2:.1f}' width='5' height='{h:.1f}' rx='2.5' fill='{color}' fill-opacity='{1 if i < bars * 0.46 else 0.18}'/>")
     return f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {bars * 10} 100' preserveAspectRatio='none'>{''.join(out)}</svg>"
+
+
+def _sheet_svg(accent: str) -> str:
+    """Deux feuilles posées sur le bureau ; une ligne surlignée sur celle du dessus."""
+    lines = [(34, 150), (34, 176), (34, 128), (34, 168), (34, 92), (34, 172), (34, 160), (34, 110)]
+    rows = "".join(f"<rect x='{x}' y='{52 + i * 18}' width='{w}' height='6' rx='1' fill='#1B1A17' fill-opacity='.22'/>"
+                   for i, (x, w) in enumerate(lines))
+    return (
+        "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 330 230'>"
+        "<g transform='rotate(-5 120 120)'><rect x='70' y='18' width='220' height='200' fill='#F4F2EE' stroke='#CBC6BA'/></g>"
+        "<g transform='rotate(2.5 160 120)'><rect x='40' y='12' width='240' height='206' fill='#FFFFFF' stroke='#CBC6BA'/>"
+        f"<g transform='translate(40 0)'>{rows}"
+        f"<rect x='28' y='{52 + 3 * 18 - 5}' width='180' height='16' fill='{accent}' fill-opacity='.20'/>"
+        f"<rect x='28' y='{52 + 3 * 18 - 5}' width='3' height='16' fill='{accent}'/></g></g></svg>"
+    )
 
 
 # ------------------------------------------------------------------ blocs HTML

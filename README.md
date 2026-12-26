@@ -1,10 +1,21 @@
+---
+title: Transcription — AwiiDev
+emoji: 🎙️
+colorFrom: blue
+colorTo: gray
+sdk: gradio
+sdk_version: 6.34.0
+app_file: app.py
+pinned: false
+license: other
+short_description: Vos audios et vidéos en texte et sous-titres. Gratuit.
+---
+
 # Transcription — AwiiDev
 
 Vos audios et vidéos en texte et en sous-titres : réunions, cours, interviews, messages vocaux.
 Le texte arrive **phrase par phrase**, avec l'heure de chaque passage, en **français, arabe ou anglais**.
 Tout se passe sur la machine : aucun fichier n'est envoyé sur internet.
-
-> Produit commercial, code privé. Voir [LICENSE.md](LICENSE.md).
 
 ![Transcription](screenshots/cover.webp)
 
@@ -37,7 +48,6 @@ Les modèles (environ 600 Mo) sont téléchargés au premier lancement, puis tou
 
 | Variable | Rôle | Par défaut |
 |---|---|---|
-| `AWIIDEV_EDITION` | `complete` = sans la limite de la démo | démo : 10 minutes par fichier |
 | `AWIIDEV_THREADS` | nombre de cœurs du processeur utilisés | tous |
 
 ## Captures
@@ -50,9 +60,16 @@ Les modèles (environ 600 Mo) sont téléchargés au premier lancement, puis tou
 
 Les captures montrent une réunion fictive, lue par une voix de synthèse.
 
+## Outil 100 % gratuit — non revendable
+
+Vous pouvez l'utiliser librement, à titre personnel ou professionnel.
+Il est interdit de le revendre, ou de le proposer payant sous un autre nom. Voir [LICENSE.md](LICENSE.md).
+
 ## Licences
 
 faster-whisper, Whisper, CTranslate2, Silero VAD (MIT), PyAV (BSD-3), FFmpeg (LGPL 2.1),
 Hugging Face Hub, Tokenizers, Gradio (Apache 2.0). Textes complets dans [LICENSES](LICENSES/).
 
-AwiiDev — [awiidev.site](https://awiidev.site) · [Facebook](https://facebook.com/awiidev) · WhatsApp +213 660 90 51 35
+## Contact
+
+[awiidev.site](https://awiidev.site) · [Facebook](https://facebook.com/awiidev) · [GitHub](https://github.com/AwiiDev) · WhatsApp +213 660 90 51 35
