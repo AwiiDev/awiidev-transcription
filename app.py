@@ -30,7 +30,7 @@ from faster_whisper import WhisperModel  # noqa: E402
 
 import awiidev_kit as kit  # noqa: E402
 
-SOURCE_URL = "https://github.com/AwiiDev/awiidev-transcription"
+SOURCE_URL = "https://github.com/AwiiDev/Transcription"
 THREADS = int(os.environ.get("AWIIDEV_THREADS") or os.cpu_count() or 4)
 
 MODELS = {"Rapide": "base", "Précise": "small"}
